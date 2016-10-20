@@ -97,7 +97,7 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 
 ## Android
 * Use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in the whole project which predict.io SDK is using. E.g. if predict.io SDK requires 9.2.1 than use google analytics library of 9.2.1 version as well.
-* Make sure you add [SDK Proguard Rules](https://github.com/parktag/PredictIO-Cordova/wiki/ProGuard-Guide) in your project's Proguard file.
+* Make sure you add [SDK Proguard Rules](https://github.com/predict-io/PredictIO-Cordova/wiki/ProGuard-Guide) in your project's Proguard file.
 * Make sure you have given your API_KEY in your plugin.xml file.
 * Location\GPS should be enabled\ON in smartphone's settings.
 * Airplane mode should be disabled\OFF in smartphone's settings, as predict.io SDK is suspended in Airplane mode for optimal battery performance.

@@ -1,6 +1,6 @@
 This wiki contains additional development information. For complete reference to the API, please check out our API documentation and usage guides
-* [API Documentation and usage guide iOS](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS)
-* [API documentation and usage guide Android](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android)
+* [API Documentation and usage guide iOS](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS)
+* [API documentation and usage guide Android](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android)
 
 #### Frequently Asked Questions
-Look through the [FAQ](https://github.com/parktag/PredictIO-Cordova/wiki/FAQs) for answers to the most commonly asked questions about PredictIO.
+Look through the [FAQ](https://github.com/predict-io/PredictIO-Cordova/wiki/FAQs) for answers to the most commonly asked questions about PredictIO.
