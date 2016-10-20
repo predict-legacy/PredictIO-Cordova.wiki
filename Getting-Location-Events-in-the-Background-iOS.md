@@ -12,8 +12,3 @@ Additionally for iOS 8, you need to add one more key to your info.plist file i.e
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Data stays secure on your phone. GPS will help you find parking. Vacancy will be posted anonymously.</string>
 ```
-For iOS 10.0 or later, you need to add following key to your info.plist file i.e NSMotionUsageDescription. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
-```
-<key>NSMotionUsageDescription</key>
-<string>Data stays secure on your phone. Motion activity help us to detect arrivals and departures. Data will be posted anonymously.</string>
-```
