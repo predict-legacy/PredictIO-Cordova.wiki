@@ -1,7 +1,7 @@
 ### To install the plugin, follow these steps:
 
 - Make sure your computer environment is set for latest Cordova
-- Add predict.io plugin to your project (command-line: `cordova plugin add https://github.com/parktag/sdk-cordova.git` command in your-project-name\ folder)
+- Add predict.io plugin to your project (command-line: `cordova plugin add https://github.com/parktag/PredictIO-Cordova.git` command in your-project-name\ folder)
 - To begin tracking, you would need to call start method
 - Build (command-line: `cordova build`)
 - Run (command-line: `cordova run ios`)

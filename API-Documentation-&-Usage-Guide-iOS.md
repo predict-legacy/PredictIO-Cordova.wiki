@@ -19,11 +19,11 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 
 ## Setting up the SDK
 ### Overview
-* [Start predict.io](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#start-predictio) - Start getting callbacks from predict.io.
-* [Stop predict.io](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#stop-predictio) - Stop getting callbacks from predict.io.
-* [Kick start GPS](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#kick-start-gps) - Manually activate GPS for a short period of time.
-* [Get predict.io status](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#predictio-status) - Check status of predict.io, whether it is active or not.
-* [Get the device identifier](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Start predict.io](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#start-predictio) - Start getting callbacks from predict.io.
+* [Stop predict.io](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#stop-predictio) - Stop getting callbacks from predict.io.
+* [Kick start GPS](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#kick-start-gps) - Manually activate GPS for a short period of time.
+* [Get predict.io status](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#predictio-status) - Check status of predict.io, whether it is active or not.
+* [Get the device identifier](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
 ### Details
 #### Start predict.io
@@ -77,14 +77,14 @@ cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'deviceIdenti
 
 ## SDK Functions
 ### Overview
-* [Departing](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#departing) - Invoked when the user is about to depart.
-* [Departed](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#departed) - Invoked when the user has just departed.
-* [Departure Canceled](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [Transportation Mode](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#transportation-mode) - Invoked when transportation mode is detected.
-* [Arrival Suspected](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
-* [Arrived](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#arrived) -  Invoked when the user has just arrived at the destination.
-* [Searching In Perimeter](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
-* [Did Update Location](https://github.com/parktag/sdk-cordova/wiki/Cordova-Integration-Guide-iOS#did-update-location) - Invoked when new location information is received from location services.
+* [Departing](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#departing) - Invoked when the user is about to depart.
+* [Departed](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#departed) - Invoked when the user has just departed.
+* [Departure Canceled](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Transportation Mode](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#transportation-mode) - Invoked when transportation mode is detected.
+* [Arrival Suspected](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Arrived](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#arrived) -  Invoked when the user has just arrived at the destination.
+* [Searching In Perimeter](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Did Update Location](https://github.com/parktag/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#did-update-location) - Invoked when new location information is received from location services.
 
 ### Event Callbacks Flow Diagram
 ![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)

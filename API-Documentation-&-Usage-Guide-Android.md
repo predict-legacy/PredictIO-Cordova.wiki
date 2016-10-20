@@ -1,11 +1,11 @@
 ### Setting up the SDK
 ### Overview
-* [Start predict.io](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#start-predictio) - Start getting callbacks from predict.io. 
-* [Stop predict.io](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#stop-predictio) - Stop getting callbacks from predict.io.
-* [Get predict.io status](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-status) - Check status of predict.io, whether it is active or not.
-* [Get the device identifier](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
-* [predict.io Search](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-search)  - Enable/disable searching in perimeter for parking.
-* [predict.io Precision Status](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
+* [Start predict.io](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#start-predictio) - Start getting callbacks from predict.io.
+* [Stop predict.io](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#stop-predictio) - Stop getting callbacks from predict.io.
+* [Get predict.io status](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-status) - Check status of predict.io, whether it is active or not.
+* [Get the device identifier](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+* [predict.io Search](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-search)  - Enable/disable searching in perimeter for parking.
+* [predict.io Precision Status](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
 
 ### Details
 #### Start predict.io
@@ -14,9 +14,9 @@ This starts predict.io if the API_Key is set into plugin.xml, otherwise it retur
 /**
  * Starts predict.io if API_Key is set into plugin.xml, otherwise it returns an Error
  *
- * @param "true/false" set high precision 
+ * @param "true/false" set high precision
  * @param "true/false" set searching in perimeter enable
- */ 
+ */
  cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false' , 'true/false']);
 ```
 
@@ -61,7 +61,7 @@ Use this method to enable/disable searching in perimeter.
 ```javascript
 /**
  * Enable/disable searching for parking
- * 
+ *
  * @return "true/false"
  */
  cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'isSearchingInPerimeterEnabled' , []);
@@ -79,13 +79,13 @@ Use this method to verify if predict.io is active in high precision mode or low 
 ```
 ## SDK Functions
 ### Overview
-* [Departed](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#departed) - Invoked when the user has just departed.
-* [Departure Canceled](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [Transportation Mode](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#transportation-mode) - Invoked when transportation mode is detected.
-* [Arrival Suspected](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
-* [Arrived](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#arrived) -  Invoked when the user has just arrived at the destination.
-* [Searching In Perimeter](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
-* [Did Update Location](https://github.com/parktag/sdk-cordova/wiki/API-Documentation-&-Usage-Guide-Android#did-update-location) - Invoked when new location information is received from location services.
+* [Departed](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#departed) - Invoked when the user has just departed.
+* [Departure Canceled](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Transportation Mode](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#transportation-mode) - Invoked when transportation mode is detected.
+* [Arrival Suspected](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Arrived](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#arrived) -  Invoked when the user has just arrived at the destination.
+* [Searching In Perimeter](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Did Update Location](https://github.com/parktag/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#did-update-location) - Invoked when new location information is received from location services.
 
 ###Details
 #### Departed
@@ -107,8 +107,8 @@ This method is invoked when predict.io detects that the user has just departed
 This method is invoked when predict.io is unable to validate the last departure event.
 ```javascript
 /**
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
+ * This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude.
  * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
  */
  function departureCanceled() { }
@@ -136,8 +136,8 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param departureLongitude: The longitude of the Location from where the user departed
  * @param arrivalLatitude:    The latitude of the Location where the user arrived and ended the trip
  * @param arrivalLongitude:   The longitude of the Location where the user arrived and ended the trip
- * @param departureTime:      Start time of the trip 
- * @param arrivalTime:        Stop time of the trip 
+ * @param departureTime:      Start time of the trip
+ * @param arrivalTime:        Stop time of the trip
  * @param transportMode:      Mode of transport
  * @param UUID:               Trip segment UUID
  */
@@ -153,8 +153,8 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param arrivalLongitude:   The longitude of the Location where the user arrived and ended the trip
  * @param departureLatitude:  The latitude of the Location from where the user departed
  * @param departureLongitude: The longitude of the Location from where the user departed
- * @param departureTime:      Start time of the trip 
- * @param arrivalTime:        Stop time of the trip 
+ * @param departureTime:      Start time of the trip
+ * @param arrivalTime:        Stop time of the trip
  * @param transportMode:      Mode of transport
  * @param UUID:               Trip segment UUID
  */
