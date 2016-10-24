@@ -124,8 +124,12 @@ This method is invoked when predict.io is unable to validate the last departure 
 * This method is invoked when predict.io is unable to validate the last departure event.
 * This can be due to invalid data received from sensors or the trip amplitude.
 * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
+* @param departureLocation: The Location from where the user departed
+* @param departureTime: Start time of the trip
+* @param transportMode: Mode of transport
+* @param UUID: Trip segment UUID
 */
-function departureCanceled() { }
+function departureCanceled(param) { }
 ```
 #### Transportation Mode
 This method is invoked when predict.io detects a transportation mode
