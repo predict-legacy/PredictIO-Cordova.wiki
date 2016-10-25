@@ -6,6 +6,7 @@
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-search)  - Enable/disable searching in perimeter for parking.
 * [predict.io Precision Status](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
+* [predict.io Minimize](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-minimize) - Minimize the application
 
 ### Details
 #### Start predict.io
@@ -16,8 +17,9 @@ This starts predict.io if the API_Key is set into plugin.xml, otherwise it retur
  *
  * @param "true/false" set high precision
  * @param "true/false" set searching in perimeter enable
+ * @param "true/false" set foreground service enable
  */
- cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false' , 'true/false']);
+ cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false', 'true/false', 'true/false']);
 ```
 
 #### Stop predict.io
@@ -77,6 +79,15 @@ Use this method to verify if predict.io is active in high precision mode or low 
  */
  cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'precision' , []);
 ```
+#### predict.io Minimize
+Use this method to minimize the application.
+```javascript
+/**
+ * Use this method to minimize the application
+ */
+ cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'minimize' , []);
+```
+
 ## SDK Functions
 ### Overview
 * [Departed](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#departed) - Invoked when the user has just departed.
