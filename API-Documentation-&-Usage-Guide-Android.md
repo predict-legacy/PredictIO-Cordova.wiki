@@ -5,8 +5,9 @@
 * [Get predict.io status](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-search)  - Enable/disable searching in perimeter for parking.
-* [predict.io Precision Status](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
-* [predict.io Minimize](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#predictio-minimize) - Minimize the application
+* [Minimize Application](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#minimize-application) - Minimize the application
+* [Set Custom Parameters](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 ### Details
 #### Start predict.io
@@ -15,11 +16,10 @@ This starts predict.io if the API_Key is set into plugin.xml, otherwise it retur
 /**
  * Starts predict.io if API_Key is set into plugin.xml, otherwise it returns an Error
  *
- * @param "true/false" set high precision
  * @param "true/false" set searching in perimeter enable
  * @param "true/false" set foreground service enable
  */
- cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false', 'true/false', 'true/false']);
+ cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false', 'true/false');
 ```
 
 #### Stop predict.io
@@ -69,23 +69,35 @@ Use this method to enable/disable searching in perimeter.
  cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'isSearchingInPerimeterEnabled' , []);
 ```
 
-#### predict.io Precision Status
-Use this method to verify if predict.io is active in high precision mode or low precision mode
-```javascript
-/**
- * Use this method to verify if predict.io is active in high precision mode or low precision mode
- *
- * @return "HIGH\LOW"
- */
- cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'precision' , []);
-```
-#### predict.io Minimize
+#### Minimize Application
 Use this method to minimize the application.
 ```javascript
 /**
  * Use this method to minimize the application
  */
  cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'minimize' , []);
+```
+#### Custom Parameters
+Set custom parameters which can then be sent to a user defined webhook url.
+```javascript
+/*
+ * Set custom parameters which can then be sent to a user defined webhook url
+ *
+ * @param key:   Key to identify a custom parameter value
+ * @param value: Custom parameter value
+ */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setCustomParameter' , ['push_id', 'abcd']);
+```
+##### Webhook URL
+Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+```javascript
+/*
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+ *
+ * @param url: The webhook url
+ */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['www.google.com']);
 ```
 
 ## SDK Functions
