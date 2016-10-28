@@ -18,8 +18,9 @@ This starts predict.io if the API_Key is set into plugin.xml, otherwise it retur
  *
  * @param "true/false" set searching in perimeter enable
  * @param "true/false" set foreground service enable
+ * @param Description for the notification of foreground service
  */
- cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false', 'true/false');
+ cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'start' , ['true/false', 'true/false', 'Notification Description');
 ```
 
 #### Stop predict.io
@@ -86,7 +87,7 @@ Set custom parameters which can then be sent to a user defined webhook url.
  * @param key:   Key to identify a custom parameter value
  * @param value: Custom parameter value
  */
-cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setCustomParameter' , ['push_id', 'abcd']);
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setCustomParameter' , ['device_token', 'APA91bEzXWz5oGeWNzsE2MNddaR9q']);
 ```
 ##### Webhook URL
 Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
@@ -97,7 +98,7 @@ Set a webhook url where all the detected events can then be forwarded along with
  *
  * @param url: The webhook url
  */
-cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['www.google.com']);
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['http://events.your-awesome-app.com/']);
 ```
 
 ## SDK Functions
