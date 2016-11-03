@@ -24,6 +24,8 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 * [Kick start GPS](https://github.com/predict-io/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Set Custom Parameters](https://github.com/predict-io/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-Cordova/wiki/Cordova-Integration-Guide-iOS#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 ### Details
 #### Start predict.io
@@ -73,6 +75,26 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 * An alphanumeric string that uniquely identifies a device to the predict.io
 */
 cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'deviceIdentifier' , []);
+```
+#### Custom Parameters
+Set custom parameters which can then be sent to a user defined webhook url.
+```javascript
+/*
+ * Set custom parameters which can then be sent to a user defined webhook url
+ * @param key:   Key to identify a custom parameter value
+ * @param value: Custom parameter value
+ */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setCustomParameter' , ['push_id', 'abcd']);
+```
+##### Webhook URL
+Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+```javascript
+/*
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+ * @param url: The webhook url
+ */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['www.google.com']);
 ```
 
 ## SDK Functions
@@ -124,8 +146,12 @@ This method is invoked when predict.io is unable to validate the last departure 
 * This method is invoked when predict.io is unable to validate the last departure event.
 * This can be due to invalid data received from sensors or the trip amplitude.
 * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
+* @param departureLocation: The Location from where the user departed
+* @param departureTime: Start time of the trip
+* @param transportMode: Mode of transport
+* @param UUID: Trip segment UUID
 */
-function departureCanceled() { }
+function departureCanceled(param) { }
 ```
 #### Transportation Mode
 This method is invoked when predict.io detects a transportation mode
