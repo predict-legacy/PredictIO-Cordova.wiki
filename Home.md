@@ -5,4 +5,4 @@ This wiki contains additional development information. For complete reference to
 * [API documentation and usage guide for Android](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android)
 
 #### Frequently Asked Questions
-Look through the [FAQ](https://github.com/predict-io/PredictIO-Cordova/wiki/FAQs) for answers to the most commonly asked questions about PredictIO.
+Look through the [FAQ](https://support.predict.io) for answers to the most commonly asked questions about PredictIO.
