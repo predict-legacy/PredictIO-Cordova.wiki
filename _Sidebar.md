@@ -8,4 +8,4 @@
 ##### [Compile & Run ExampleCordova Android](https://github.com/predict-io/PredictIO-Cordova/wiki/Compile-&-Run-ExampleCordova-Android)
 ##### [API Documentation and Usage Guide Android](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-Android)
 ##### [ProGuard Guide](https://github.com/predict-io/PredictIO-Cordova/wiki/ProGuard-Guide)
-##### [FAQs](https://github.com/predict-io/PredictIO-Cordova/wiki/FAQs)
+##### [FAQs](https://support.predict.io)
