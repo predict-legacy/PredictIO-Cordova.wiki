@@ -1,23 +1,42 @@
-## Prerequisite
-You need to enable background location updates for your App in order to receive location updates even when the application is in background. All you have to do is to add "App registers for location updates" under the "Required background modes" you can either use Xcode to add required background modes or edit plist file in a text editor and add following code.
-```
+### Permissions
+
+#### Required Background Modes
+
+You need to add the **Location Updates** background mode to your app's capabilities; you can either use Xcode's UI or edit the `Info.plist` file.
+
+**In Xcode**
+
+![Enable Location Updates Background Mode in Xcode](images/enable-background-location.png)
+
+**Modify `Info.plist`**
+
+```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>location</string>
 </array>
 ```
-For iOS 8.0 or later, you need to add following key to your info.plist file i.e NSLocationAlwaysUsageDescription. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
-```
+
+### iOS >8.0
+
+For iOS 8.0 or later, you need to add `NSLocationAlwaysUsageDescription` key to your `Info.plist` file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+
+```xml
 <key>NSLocationAlwaysUsageDescription</key>
-<string>Data stays secure on your phone. GPS help us to detect arrivals and departures. Data will be posted anonymously.</string>
-```
-For iOS 10.0 or later, you need to add following key to your info.plist file i.e NSMotionUsageDescription. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
-```
-<key>NSMotionUsageDescription</key>
-<string>Data stays secure on your phone. Motion activity help us to detect arrivals and departures. Data will be posted anonymously.</string>
+<string>Data stays secure on your phone. GPS will help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
 
-## Setting up the SDK
+### iOS >10.0
+
+For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `Info.plist file`. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+
+```xml
+<key>NSMotionUsageDescription</key>
+<string>Data stays secure on your phone. Motion activity will help us to detect arrivals and departures. Data will be posted anonymously.</string>
+```
+
+### Setting up the SDK
+
 ### Overview
 * [Start predict.io](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#start-predictio) - Start getting callbacks from predict.io.
 * [Stop predict.io](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#stop-predictio) - Stop getting callbacks from predict.io.
@@ -26,6 +45,8 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [Set Custom Parameters](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
 * [Set Webhook URL](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+* [Home and work zones](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#home-and-work-zones) - Get home and work zones detected by predict.io
+* [Clear zones history](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#clear-zones-history) - Clear historic zone data which is used to predict different zones like home or work zones
 
 ### Details
 #### Start predict.io
@@ -94,22 +115,50 @@ Set a webhook url where all the detected events can then be forwarded along with
  * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
  * @param url: The webhook url
  */
-cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['www.google.com']);
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'setWebhookURL' , ['https://example.com/api/notifications']);
+```
+
+##### Home and Work Zones
+
+Use the following properties to get the home and work zones.
+
+```javascript
+/* Home zone of the user detected by PredicIO */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'homeZone' , []);
+
+/* Work zone of the user detected by PredicIO */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'workZone' , []);
+```
+
+##### Clear Zone History
+
+ Clear historic zone data which is used to predict different zones like home or work zones.
+
+```Swift
+/*
+ * Clear historic zone data which is used to predict different zones like home or work zones
+ */
+cordova.exec(successCallback , errorCallback , 'PredictIOPlugin' , 'clearZoneHistory' , []);
 ```
 
 ## SDK Functions
-### Overview
-* [Departing](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#departing) - Invoked when the user is about to depart.
-* [Departed](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#departed) - Invoked when the user has just departed.
-* [Departure Canceled](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [Transportation Mode](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#transportation-mode) - Invoked when transportation mode is detected.
-* [Arrival Suspected](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
-* [Arrived](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#arrived) -  Invoked when the user has just arrived at the destination.
-* [Searching In Perimeter](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
-* [Did Update Location](https://github.com/predict-io/PredictIO-Cordova/wiki/API-Documentation-&-Usage-Guide-iOS#did-update-location) - Invoked when new location information is received from location services.
 
-### Event Callbacks Flow Diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
+### Overview
+* [Departing](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#departing) - Invoked when the user is about to depart.
+* [Departed](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#departed) - Invoked when the user has just departed.
+* [Canceled Departure](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#canceled-departure) - Invoked when the last departure event is unable to validate.
+* [~~Departure Canceled~~](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Detected Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#detected-transportation-mode) - Invoked when transportation mode is detected.
+* [~~Transportation Mode~~](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#transportation-mode) - Invoked when transportation mode is detected.
+* [Suspected Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#suspected-arrival) - Invoked when predict.io suspects that the user has just arrived.
+* [~~Arrival Suspected~~](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrived) - Invoked when the user has just arrived at the destination.
+* [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has travelled a large distance.
+* [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.Event Callbacks Flow Diagram
+
+ ![PredictIOEventsFlow](images/PredictIOEventsFlow.png)
 
 ###Details
 #### Departing
@@ -139,7 +188,7 @@ This method is invoked when predict.io detects that the user has just departed
 */
 function departed(param) { }
 ```
-#### Departure Canceled
+#### Canceled Departure
 This method is invoked when predict.io is unable to validate the last departure event.
 ```javascript
 /*
@@ -151,9 +200,12 @@ This method is invoked when predict.io is unable to validate the last departure 
 * @param transportMode: Mode of transport
 * @param UUID: Trip segment UUID
 */
-function departureCanceled(param) { }
+function canceledDeparture(param) { }
 ```
-#### Transportation Mode
+#### ~~Departure Canceled~~ [Removed from 3.2.0]
+
+#### Detected Transportation Mode
+
 This method is invoked when predict.io detects a transportation mode
 ```javascript
 /*
@@ -161,9 +213,12 @@ This method is invoked when predict.io detects a transportation mode
 * @param UUID:                Trip segment UUID
 * @param: transportationMode: Mode of transportation
 */
-function transportationMode(param) { }
+function detectedTransportationMode(param) { }
 ```
-#### Arrival Suspected
+#### ~~Transportation Mode~~ [Removed from 3.2.0]
+
+#### Suspected Arrival
+
 This method is invoked when predict.io suspects that the user has just arrived
 ```javascript
 /*
@@ -180,9 +235,12 @@ This method is invoked when predict.io suspects that the user has just arrived
 * @param arrivalTime:        Time of arrival (The interval between the date and January 1, 1970 at 12:00 a.m. GMT.)
 * @param transportMode:      Mode of transport
 */
-function arrivalSuspected(param) { }
+function suspectedArrival(param) { }
 ```
+#### ~~Arrival suspected~~ [Removed from 3.2.0]
+
 #### Arrived
+
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```javascript
 /*
@@ -209,7 +267,50 @@ This method is invoked when predict.io detects that the user is searching for a 
 */
 function searchingInPerimeter(param) { }
 ```
+#### Stationary after arrival
+
+This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+
+```javascript
+/* 
+ * This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not
+ * @param Object contains details about stationary after arrival
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
+ *  stationary: User activity status as stationary or not
+ */
+function beingStationaryAfterArrival(param) { }
+```
+
+#### Traveled by airplane
+
+This method is invoked when predict.io detects that the user has traveled by airplane.
+
+```javascript
+/* 
+ * This method is invoked when predict.io detects that the user has traveled by airplane and
+ * just arrived at destination, this event is independent of usual vehicle trip detection and
+ * will not have predecessor departed event
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event
+ * @discussion: The following properties are populated currently
+ *  UUID: Unique ID for a trip segment
+ *  departureLocation: The Location from where the user started journey
+ *  arrivalLocation: The Location where the user arrived and ended the journey
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ */
+function traveledByAirplane(param) { }
+```
+
 #### Did Update Location
+
 This method is invoked when new location information is received from location services
 ```javascript
 /*
